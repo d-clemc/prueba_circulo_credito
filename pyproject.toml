@@ -1,0 +1,41 @@
+[build-system]
+requires = [
+    "setuptools",
+]
+build-backend = "setuptools.build_meta"
+
+[project]
+requires-python = ">=3.10"
+name = "prueba_circulo_credito"
+readme = "README.md"
+dynamic = [
+    "version",
+]
+dependencies = [
+    "ipython>=8.10",
+    "jupyterlab>=3.0",
+    "notebook",
+    "kedro~=1.2.0",
+]
+
+[project.scripts]
+prueba-circulo-credito = "prueba_circulo_credito.__main__:main"
+
+[project.entry-points."kedro.hooks"]
+
+[tool.setuptools.dynamic.version]
+attr = "prueba_circulo_credito.__version__"
+
+[tool.setuptools.packages.find]
+where = [
+    "src",
+]
+namespaces = false
+
+[tool.kedro]
+package_name = "prueba_circulo_credito"
+project_name = "prueba-circulo-credito"
+kedro_init_version = "1.2.0"
+tools = "['Data Structure']"
+example_pipeline = "False"
+source_dir = "src"
